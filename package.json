@@ -11,8 +11,7 @@
     "start": "vite preview --host --port 5173 --open",
     "serve": "npm run build && vite preview --host --port 5173 --open",
     "lint": "tsc -b --noEmit",
-    "pdf": "node scripts/gerar-pdf.mjs",
-    "roteiro": "node scripts/gerar-roteiro-html.mjs"
+    "pdf": "node scripts/gerar-pdf.mjs"
   },
   "dependencies": {
     "class-variance-authority": "0.7.0",
@@ -28,7 +27,6 @@
     "@types/react-dom": "18.3.1",
     "@vitejs/plugin-react": "4.3.3",
     "autoprefixer": "10.4.20",
-    "marked": "^18.0.5",
     "pdf-lib": "^1.17.1",
     "postcss": "8.4.47",
     "puppeteer-core": "^25.1.0",

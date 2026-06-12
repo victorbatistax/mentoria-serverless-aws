@@ -1,7 +1,7 @@
 # Cloud para Aplicações Serverless — Mentoria DIO
 
-Apresentação interativa em **HTML/React + shadcn/ui** + **roteiro detalhado do
-instrutor** + **demo serverless funcional na AWS** para a mentoria
+Apresentação interativa em **HTML/React + shadcn/ui** + **demo serverless
+funcional na AWS** para a mentoria
 *Cloud para Aplicações Serverless: O Futuro da Arquitetura de Software*
 (nível básico/intermediário · transmissão ao vivo de 1h no YouTube).
 
@@ -17,7 +17,6 @@ instrutor** + **demo serverless funcional na AWS** para a mentoria
 |---|---|
 | `src/slides/index.tsx` | **27 slides** (abertura, conceitos, Lambda, stack, panorama, arquitetura, trade-offs, demo, roadmap) |
 | `src/components/Deck.tsx` | Player de slides com navegação por teclado, fullscreen e progresso |
-| `ROTEIRO.md` | **Roteiro do instrutor** com cronograma de 60 min, falas, analogias, FAQ e dicas de live |
 | `demo/` | **Aplicação serverless real** (AWS SAM): API Gateway + Lambda + DynamoDB + frontend |
 
 ---
@@ -42,23 +41,19 @@ npm run preview
 
 ---
 
-## 📄 Gerar PDF e roteiro em HTML (opcional)
+## 📄 Gerar o PDF da apresentação (opcional)
 
-Artefatos prontos já versionados em `docs/`:
+Artefato pronto já versionado em `docs/`:
 
 - `docs/apresentacao-serverless.pdf` — a apresentação (27 slides, 16:9)
-- `docs/roteiro.html` — roteiro do instrutor + ganhos, em HTML local (offline)
 
 Para regerar:
 
 ```bash
-# PDF: captura cada slide do preview. Suba o preview antes (npm run preview).
+# Captura cada slide do preview. Suba o preview antes (npm run preview).
 # Usa o Chrome instalado; em Linux/Windows defina CHROME_PATH:
 #   CHROME_PATH="/usr/bin/google-chrome" npm run pdf
 npm run pdf
-
-# HTML do roteiro (a partir de ROTEIRO.md e GANHOS.md):
-npm run roteiro
 ```
 
 ---
@@ -147,14 +142,6 @@ sam delete              # ao terminar, remove tudo (sem custo esquecido)
 - Componentes **shadcn/ui** (Card, Button, Badge, Separator, Progress) em `src/components/ui/`
 - **lucide-react** para ícones
 - Tema dark com paleta AWS (orange/sky/teal) e suporte a impressão (`@media print`)
-
----
-
-## 🎤 Como usar o `ROTEIRO.md`
-
-Traz cronograma minuto a minuto para a 1h, checklist pré-live, fala-chave de
-cada slide, analogias, perguntas para o chat, o passo a passo da demo (com
-**planos B**), 10 perguntas de Q&A já respondidas e dicas de transmissão no YouTube.
 
 ---
 
