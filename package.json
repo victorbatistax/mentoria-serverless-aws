@@ -1,0 +1,40 @@
+{
+  "name": "cloud-para-aplicacoes-serverless",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Mentoria DIO — Cloud para Aplicações Serverless: O Futuro da Arquitetura de Software (foco AWS)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "start": "vite preview --host --port 5173 --open",
+    "serve": "npm run build && vite preview --host --port 5173 --open",
+    "lint": "tsc -b --noEmit",
+    "pdf": "node scripts/gerar-pdf.mjs",
+    "roteiro": "node scripts/gerar-roteiro-html.mjs"
+  },
+  "dependencies": {
+    "class-variance-authority": "0.7.0",
+    "clsx": "2.1.1",
+    "lucide-react": "0.453.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tailwind-merge": "2.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "22.7.4",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "4.3.3",
+    "autoprefixer": "10.4.20",
+    "marked": "^18.0.5",
+    "pdf-lib": "^1.17.1",
+    "postcss": "8.4.47",
+    "puppeteer-core": "^25.1.0",
+    "tailwindcss": "3.4.14",
+    "tailwindcss-animate": "1.0.7",
+    "typescript": "5.6.3",
+    "vite": "5.4.10"
+  }
+}

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mural de Recados Serverless · DIO + AWS</title>
+    <style>
+      :root {
+        --bg: #0f1b2d;
+        --card: #16243a;
+        --border: #24364f;
+        --orange: #ff9900;
+        --sky: #1e88ff;
+        --teal: #00c2a8;
+        --text: #f1f5fb;
+        --muted: #9fb0c7;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        background:
+          radial-gradient(900px 500px at 10% -10%, rgba(255, 153, 0, 0.15), transparent 60%),
+          radial-gradient(800px 500px at 110% 10%, rgba(30, 136, 255, 0.15), transparent 60%),
+          var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        padding: 24px 16px 60px;
+      }
+      .wrap { max-width: 720px; margin: 0 auto; }
+      header { text-align: center; margin-bottom: 24px; }
+      h1 {
+        font-size: 2rem; margin: 8px 0 4px;
+        background: linear-gradient(120deg, #ff9900, #1e88ff 70%, #00c2a8);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .sub { color: var(--muted); font-size: 0.95rem; }
+      .card {
+        background: var(--card); border: 1px solid var(--border);
+        border-radius: 16px; padding: 20px; margin-bottom: 18px;
+      }
+      label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
+      input, textarea {
+        width: 100%; padding: 10px 12px; border-radius: 10px;
+        border: 1px solid var(--border); background: #0d1726; color: var(--text);
+        font-size: 0.95rem; font-family: inherit; margin-bottom: 12px;
+      }
+      textarea { resize: vertical; min-height: 70px; }
+      input:focus, textarea:focus { outline: 2px solid var(--orange); border-color: transparent; }
+      button {
+        background: var(--orange); color: #15202e; border: none;
+        padding: 11px 18px; border-radius: 10px; font-weight: 700;
+        cursor: pointer; font-size: 0.95rem; transition: opacity .2s;
+      }
+      button:hover { opacity: 0.9; }
+      button:disabled { opacity: 0.5; cursor: not-allowed; }
+      .row { display: flex; gap: 10px; align-items: center; }
+      .row input { margin-bottom: 0; }
+      .recado {
+        border-left: 3px solid var(--teal); background: #0d1726;
+        border-radius: 0 12px 12px 0; padding: 12px 14px; margin-bottom: 10px;
+      }
+      .recado .autor { font-weight: 700; color: var(--sky); }
+      .recado .data { font-size: 0.75rem; color: var(--muted); float: right; }
+      .recado .msg { margin-top: 6px; white-space: pre-wrap; word-break: break-word; }
+      .status { font-size: 0.85rem; color: var(--muted); min-height: 20px; margin-top: 8px; }
+      .vazio { color: var(--muted); text-align: center; padding: 20px; }
+      .tag {
+        display: inline-block; font-size: 0.7rem; padding: 2px 8px; border-radius: 999px;
+        background: rgba(255,153,0,.15); color: var(--orange); margin-bottom: 8px;
+      }
+      code { background: #0d1726; padding: 2px 6px; border-radius: 6px; color: var(--teal); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <span class="tag">DIO · Mentoria Serverless · AWS</span>
+        <h1>Mural de Recados Serverless</h1>
+        <p class="sub">API Gateway → Lambda → DynamoDB · sem nenhum servidor para gerenciar</p>
+      </header>
+
+      <!-- Configuração da URL da API (cole a saída ApiUrl do deploy) -->
+      <div class="card">
+        <label for="apiUrl">URL da API (saída <code>ApiUrl</code> do <code>sam deploy</code>)</label>
+        <div class="row">
+          <input id="apiUrl" placeholder="https://xxxx.execute-api.us-east-1.amazonaws.com/prod" />
+          <button id="salvarUrl">Salvar</button>
+        </div>
+        <div class="status" id="statusUrl"></div>
+      </div>
+
+      <!-- Formulário de novo recado -->
+      <div class="card">
+        <label for="autor">Seu nome</label>
+        <input id="autor" maxlength="60" placeholder="Ex.: Maria da Silva" />
+        <label for="mensagem">Mensagem (até 280 caracteres)</label>
+        <textarea id="mensagem" maxlength="280" placeholder="Deixe um recado para a galera da live!"></textarea>
+        <button id="enviar">Publicar recado</button>
+        <div class="status" id="statusEnvio"></div>
+      </div>
+
+      <!-- Lista de recados -->
+      <div class="card">
+        <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
+          <strong>Recados</strong>
+          <button id="atualizar" style="background: var(--sky);">Atualizar</button>
+        </div>
+        <div id="lista"><div class="vazio">Configure a URL da API e clique em Atualizar.</div></div>
+      </div>
+    </div>
+
+    <script>
+      // ---- Persistência simples da URL da API no navegador ----
+      const $ = (id) => document.getElementById(id);
+      let apiUrl = localStorage.getItem("muralApiUrl") || "";
+      $("apiUrl").value = apiUrl;
+
+      $("salvarUrl").onclick = () => {
+        apiUrl = $("apiUrl").value.trim().replace(/\/$/, "");
+        localStorage.setItem("muralApiUrl", apiUrl);
+        $("statusUrl").textContent = apiUrl ? "URL salva! Clique em Atualizar." : "URL vazia.";
+        if (apiUrl) listar();
+      };
+
+      // ---- POST /recados ----
+      $("enviar").onclick = async () => {
+        if (!apiUrl) return ($("statusEnvio").textContent = "Configure a URL da API primeiro.");
+        const autor = $("autor").value.trim();
+        const mensagem = $("mensagem").value.trim();
+        if (!autor || !mensagem) return ($("statusEnvio").textContent = "Preencha nome e mensagem.");
+
+        $("enviar").disabled = true;
+        $("statusEnvio").textContent = "Enviando...";
+        try {
+          const r = await fetch(apiUrl + "/recados", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ autor, mensagem }),
+          });
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          $("mensagem").value = "";
+          $("statusEnvio").textContent = "Recado publicado! ✅";
+          listar();
+        } catch (e) {
+          $("statusEnvio").textContent = "Erro ao publicar: " + e.message;
+        } finally {
+          $("enviar").disabled = false;
+        }
+      };
+
+      // ---- GET /recados ----
+      async function listar() {
+        if (!apiUrl) return;
+        $("lista").innerHTML = '<div class="vazio">Carregando...</div>';
+        try {
+          const r = await fetch(apiUrl + "/recados");
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          const data = await r.json();
+          const recados = data.recados || [];
+          if (!recados.length) {
+            $("lista").innerHTML = '<div class="vazio">Nenhum recado ainda. Seja o primeiro!</div>';
+            return;
+          }
+          $("lista").innerHTML = recados
+            .map((rec) => {
+              const data = new Date(rec.criadoEm || Date.now()).toLocaleString("pt-BR");
+              return `<div class="recado">
+                <span class="data">${data}</span>
+                <span class="autor">${escapar(rec.autor)}</span>
+                <div class="msg">${escapar(rec.mensagem)}</div>
+              </div>`;
+            })
+            .join("");
+        } catch (e) {
+          $("lista").innerHTML = '<div class="vazio">Erro ao carregar: ' + e.message + "</div>";
+        }
+      }
+
+      // Escapa HTML para evitar injeção (segurança básica de frontend).
+      function escapar(s) {
+        return String(s).replace(/[&<>"']/g, (c) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+        }[c]));
+      }
+
+      $("atualizar").onclick = listar;
+      if (apiUrl) listar();
+    </script>
+  </body>
+</html>

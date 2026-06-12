@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Roteiro & Ganhos · Mentoria Serverless DIO</title>
+<style>
+  :root{
+    --bg:#0f1b2d; --panel:#16243a; --panel2:#0d1726; --border:#24364f;
+    --orange:#ff9900; --sky:#1e88ff; --teal:#00c2a8;
+    --text:#f1f5fb; --muted:#9fb0c7;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--text);
+    font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:
+      radial-gradient(1100px 600px at 8% -8%, rgba(255,153,0,.12), transparent 60%),
+      radial-gradient(900px 520px at 108% 6%, rgba(30,136,255,.12), transparent 60%),
+      var(--bg);
+    line-height:1.6;
+  }
+  a{color:var(--sky); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .layout{display:grid; grid-template-columns:300px 1fr; gap:0; max-width:1280px; margin:0 auto}
+  /* Sidebar */
+  aside{
+    position:sticky; top:0; align-self:start; height:100vh; overflow:auto;
+    padding:24px 16px; border-right:1px solid var(--border);
+    background:rgba(13,23,38,.5); backdrop-filter:blur(6px);
+  }
+  .brand{font-weight:800; font-size:1.05rem; margin-bottom:2px;
+    background:linear-gradient(120deg,#ff9900,#1e88ff 70%,#00c2a8);
+    -webkit-background-clip:text; background-clip:text; color:transparent}
+  .brand-sub{color:var(--muted); font-size:.78rem; margin-bottom:18px}
+  .tabs{display:flex; gap:6px; margin-bottom:16px}
+  .tab{flex:1; text-align:center; padding:8px 10px; border-radius:10px; cursor:pointer;
+    border:1px solid var(--border); background:var(--panel2); color:var(--muted);
+    font-size:.82rem; font-weight:600; user-select:none}
+  .tab.active{background:var(--orange); color:#15202e; border-color:transparent}
+  .toc-group-title{font-size:.7rem; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--muted); margin:14px 0 6px}
+  .toc-link{display:block; padding:5px 10px; border-radius:8px; color:var(--muted);
+    font-size:.82rem; border-left:2px solid transparent}
+  .toc-link:hover{background:var(--panel2); color:var(--text); text-decoration:none}
+  .toc-link.active{color:var(--text); border-left-color:var(--orange); background:var(--panel2)}
+  /* Content */
+  main{padding:34px 40px 120px; min-width:0}
+  .doc{display:none}
+  .doc.active{display:block; animation:fade .3s ease}
+  @keyframes fade{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+  h1{font-size:2rem; line-height:1.2; margin:.2em 0 .4em}
+  h1:first-child{margin-top:0}
+  h2{font-size:1.4rem; margin:1.6em 0 .5em; padding-top:8px; border-top:1px solid var(--border);
+    color:var(--text)}
+  h3{font-size:1.1rem; margin:1.2em 0 .4em; color:var(--orange)}
+  p,li{color:#d7e0ee}
+  strong{color:#fff}
+  code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
+    background:var(--panel2); padding:2px 6px; border-radius:6px; color:var(--teal); font-size:.88em}
+  pre{background:var(--panel2); border:1px solid var(--border); border-radius:12px;
+    padding:14px 16px; overflow:auto}
+  pre code{background:none; padding:0; color:#cfe3ff}
+  blockquote{margin:1em 0; padding:10px 16px; border-left:3px solid var(--orange);
+    background:rgba(255,153,0,.07); border-radius:0 10px 10px 0; color:#e7eef9}
+  blockquote p{margin:.4em 0}
+  hr{border:none; border-top:1px solid var(--border); margin:1.8em 0}
+  table{width:100%; border-collapse:collapse; margin:1em 0; font-size:.9rem;
+    border:1px solid var(--border); border-radius:10px; overflow:hidden}
+  th,td{padding:9px 12px; text-align:left; border-bottom:1px solid var(--border); vertical-align:top}
+  thead th{background:rgba(30,136,255,.12); color:#fff; font-weight:700}
+  tbody tr:nth-child(even){background:rgba(255,255,255,.02)}
+  ul,ol{padding-left:1.3em}
+  li{margin:.2em 0}
+  .topbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;
+    color:var(--muted); font-size:.82rem}
+  .btn{border:1px solid var(--border); background:var(--panel2); color:var(--text);
+    padding:7px 12px; border-radius:9px; cursor:pointer; font-size:.8rem}
+  .btn:hover{border-color:var(--orange)}
+  @media (max-width:880px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static; height:auto; border-right:none; border-bottom:1px solid var(--border)}
+    main{padding:24px 18px 80px}
+  }
+  @media print{
+    aside,.topbar{display:none}
+    .layout{display:block}
+    .doc{display:block !important}
+    body{background:#fff; color:#111}
+    p,li,strong,h1,h2,h3{color:#111}
+    h3{color:#a85b00}
+    a{color:#0b5}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand">Mentoria Serverless · DIO</div>
+    <div class="brand-sub">Roteiro do instrutor &amp; Ganhos</div>
+    <div class="tabs">
+      <div class="tab active" data-doc="roteiro">🎤 Roteiro</div>
+      <div class="tab" data-doc="ganhos">🎯 Ganhos</div>
+    </div>
+    <nav id="toc-roteiro">
+      <div class="toc-group-title">Seções do roteiro</div>
+      <a href="#rot-cloud-para-aplicacoes-serverless-o-futuro-da-arquitetura-de-" class="toc-link">Cloud para Aplicações Serverless: O Futuro da Arquitetura de Software</a><a href="#rot-cronograma-geral-60-min" class="toc-link">⏱️ Cronograma geral (60 min)</a><a href="#rot-checklist-do-instrutor-fazer-antes-da-live" class="toc-link">🧰 Checklist do instrutor (fazer ANTES da live)</a><a href="#rot-abertura-slides-13-4-min" class="toc-link">🎬 ABERTURA (slides 1–3 · 4 min)</a><a href="#rot-bloco-01-conceitos-slides-47-7-min" class="toc-link">🧠 BLOCO 01 — CONCEITOS (slides 4–7 · 7 min)</a><a href="#rot-bloco-02-compute-lambda-slides-811-7-min" class="toc-link">⚡ BLOCO 02 — COMPUTE / LAMBDA (slides 8–11 · 7 min)</a><a href="#rot-bloco-03-a-stack-slides-1217-9-min" class="toc-link">🧱 BLOCO 03 — A STACK (slides 12–17 · 9 min)</a><a href="#rot-bloco-04-arquitetura-slides-1920-4-min" class="toc-link">🏗️ BLOCO 04 — ARQUITETURA (slides 19–20 · 4 min)</a><a href="#rot-bloco-05-trade-offs-amp-custo-slides-2123-5-min" class="toc-link">⚖️ BLOCO 05 — TRADE-OFFS &amp; CUSTO (slides 21–23 · 5 min)</a><a href="#rot-demo-ao-vivo-slide-24-17-min-o-coracao-da-live" class="toc-link">💻 DEMO AO VIVO (slide 24 · 17 min) — O CORAÇÃO DA LIVE</a><a href="#rot-fechamento-slides-2527-7-min" class="toc-link">🚀 FECHAMENTO (slides 25–27 · 7 min)</a><a href="#rot-qampa-perguntas-frequentes-prepare-se-para-estas" class="toc-link">❓ Q&amp;A — Perguntas frequentes (prepare-se para estas)</a><a href="#rot-dicas-de-transmissao-no-youtube" class="toc-link">💡 Dicas de transmissão no YouTube</a>
+    </nav>
+    <nav id="toc-ganhos" style="display:none">
+      <div class="toc-group-title">Seções dos ganhos</div>
+      <a href="#gan-a-grande-narrativa-o-fio-condutor-da-live" class="toc-link">🧭 A grande narrativa (o fio condutor da live)</a><a href="#gan-os-5-ganhos-ancora-memorize-estes" class="toc-link">💎 Os 5 ganhos-âncora (memorize estes)</a><a href="#gan-ganhos-por-bloco-da-apresentacao" class="toc-link">📊 Ganhos por bloco da apresentação</a><a href="#gan-ganhos-da-demo-o-ponto-alto-onde-o-valor-fica-tangivel" class="toc-link">💻 GANHOS DA DEMO (o ponto alto — onde o valor fica TANGÍVEL)</a><a href="#gan-o-que-a-audiencia-leva-ganhos-de-saida-diga-no-fechamento" class="toc-link">🎁 O que a audiência LEVA (ganhos de saída — diga no fechamento)</a><a href="#gan-banco-de-frases-de-impacto-use-ao-longo-da-live" class="toc-link">🗣️ Banco de frases de impacto (use ao longo da live)</a><a href="#gan-ganhos-x-honestidade-nao-venda-ilusao-isso-tambem-e-um-ganho" class="toc-link">⚠️ Ganhos x Honestidade (não venda ilusão — isso TAMBÉM é um ganho)</a>
+    </nav>
+  </aside>
+  <main>
+    <div class="topbar">
+      <span>Gerado a partir de ROTEIRO.md e GANHOS.md · uso offline</span>
+      <button class="btn" onclick="window.print()">🖨️ Imprimir / PDF</button>
+    </div>
+    <article class="doc active" id="doc-roteiro"><h1>🎤 ROTEIRO DO INSTRUTOR</h1>
+<h2 id="rot-cloud-para-aplicacoes-serverless-o-futuro-da-arquitetura-de-">Cloud para Aplicações Serverless: O Futuro da Arquitetura de Software</h2>
+<p><strong>Mentoria DIO · Nível básico/intermediário · Transmissão ao vivo no YouTube · 60 min</strong></p>
+<hr>
+<h2 id="rot-cronograma-geral-60-min">⏱️ Cronograma geral (60 min)</h2>
+<table>
+<thead>
+<tr>
+<th>Bloco</th>
+<th>Slides</th>
+<th>Tempo</th>
+<th>Acumulado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Abertura</td>
+<td>1–3</td>
+<td>4 min</td>
+<td>0:04</td>
+</tr>
+<tr>
+<td>Bloco 01 — Conceitos</td>
+<td>4–7</td>
+<td>7 min</td>
+<td>0:11</td>
+</tr>
+<tr>
+<td>Bloco 02 — Compute (Lambda)</td>
+<td>8–11</td>
+<td>7 min</td>
+<td>0:18</td>
+</tr>
+<tr>
+<td>Bloco 03 — A stack serverless</td>
+<td>12–18</td>
+<td>9 min</td>
+<td>0:27</td>
+</tr>
+<tr>
+<td>Bloco 04 — Arquitetura</td>
+<td>19–20</td>
+<td>4 min</td>
+<td>0:31</td>
+</tr>
+<tr>
+<td>Bloco 05 — Trade-offs &amp; custo</td>
+<td>21–23</td>
+<td>5 min</td>
+<td>0:36</td>
+</tr>
+<tr>
+<td><strong>DEMO AO VIVO</strong></td>
+<td>24</td>
+<td><strong>17 min</strong></td>
+<td>0:53</td>
+</tr>
+<tr>
+<td>Roadmap + Recap</td>
+<td>25–26</td>
+<td>4 min</td>
+<td>0:57</td>
+</tr>
+<tr>
+<td>Q&amp;A + encerramento</td>
+<td>27</td>
+<td>3 min</td>
+<td>1:00</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>🎯 <strong>Regra de ouro da live:</strong> se atrasar, <strong>corte conteúdo dos blocos 3 e 5</strong>, nunca a demo.
+A demo é o que prende a audiência iniciante no YouTube.</p>
+</blockquote>
+<hr>
+<h2 id="rot-checklist-do-instrutor-fazer-antes-da-live">🧰 Checklist do instrutor (fazer ANTES da live)</h2>
+<ul>
+<li><input disabled="" type="checkbox"> <code>npm install</code> e <code>npm run build</code> na raiz do projeto (slides) — testar com <code>npm run dev</code></li>
+<li><input disabled="" type="checkbox"> Abrir os slides em tela cheia (<code>F</code>) e testar navegação (<code>→</code> <code>←</code>)</li>
+<li><input disabled="" type="checkbox"> <strong>Demo já implantada uma vez</strong> antes da live (<code>sam build &amp;&amp; sam deploy --guided</code>)</li>
+<li><input disabled="" type="checkbox"> Guardar a <code>ApiUrl</code> em um bloco de notas para colar rápido</li>
+<li><input disabled="" type="checkbox"> Frontend (<code>demo/frontend/index.html</code>) aberto no navegador com a URL já configurada</li>
+<li><input disabled="" type="checkbox"> Terminal grande, fonte ≥ 18pt, tema claro/contraste alto (legibilidade no YouTube)</li>
+<li><input disabled="" type="checkbox"> Testar <code>curl</code> de criar e listar recado</li>
+<li><input disabled="" type="checkbox"> Aba do <strong>CloudWatch Logs</strong> já aberta no console AWS</li>
+<li><input disabled="" type="checkbox"> Aba do <strong>DynamoDB → Explore items</strong> já aberta</li>
+<li><input disabled="" type="checkbox"> Plano B gravado: um GIF/vídeo curto do deploy caso a internet falhe</li>
+<li><input disabled="" type="checkbox"> Pedir no chat que mandem nome+recado para usar na demo ao vivo 🎉</li>
+<li><input disabled="" type="checkbox"> Silenciar notificações, fechar abas sensíveis (segurança em live!)</li>
+</ul>
+<hr>
+<h2 id="rot-abertura-slides-13-4-min">🎬 ABERTURA (slides 1–3 · 4 min)</h2>
+<h3 id="rot-slide-01-capa">Slide 01 — Capa</h3>
+<ul>
+<li>⏱️ ~1 min</li>
+<li>💬 <strong>Fala:</strong> &quot;Boa noite, pessoal! Sejam muito bem-vindos. Hoje a gente vai falar de um tema que mudou completamente a forma de construir software: <strong>serverless</strong>. E não é teoria solta não — no final eu vou subir uma aplicação real na AWS, ao vivo, com vocês assistindo.&quot;</li>
+<li>🎯 Criar expectativa pela demo logo de cara.</li>
+<li>❓ <strong>Pergunta para o chat:</strong> &quot;Quem aqui já mexeu com AWS? E quem nunca criou nada na nuvem? Manda no chat!&quot; (calibra o público)</li>
+</ul>
+<h3 id="rot-slide-02-boas-vindas-objetivos">Slide 02 — Boas-vindas / objetivos</h3>
+<ul>
+<li>⏱️ ~1,5 min</li>
+<li>💬 &quot;Esses são os 6 objetivos. No final dessa hora, quero que vocês consigam pelo menos <em>explicar</em> o que é serverless para um amigo e saibam <em>por onde começar</em> a colocar a mão.&quot;</li>
+<li>⚠️ <strong>Não leia card por card.</strong> Destaque 2 (entender de verdade + sair com uma demo).</li>
+</ul>
+<h3 id="rot-slide-03-agenda">Slide 03 — Agenda</h3>
+<ul>
+<li>⏱️ ~1,5 min</li>
+<li>💬 &quot;Vamos do conceito até a prática. Os 5 primeiros blocos são rápidos, e aí a estrela da noite: a demo.&quot;</li>
+<li>🧠 Avise: &quot;Pode perguntar a qualquer momento no chat, vou parando para responder.&quot;</li>
+</ul>
+<hr>
+<h2 id="rot-bloco-01-conceitos-slides-47-7-min">🧠 BLOCO 01 — CONCEITOS (slides 4–7 · 7 min)</h2>
+<h3 id="rot-slide-04-evolucao-do-servidor-ao-serverless">Slide 04 — Evolução: do servidor ao serverless</h3>
+<ul>
+<li>⏱️ ~2 min</li>
+<li>💬 &quot;Para entender serverless, vamos ver de onde a gente veio. No começo, você comprava um servidor físico — literalmente uma máquina numa sala refrigerada. Demorava semanas. Depois veio a nuvem com máquinas virtuais (EC2): minutos para subir. Depois containers. E agora: você entrega só o código.&quot;</li>
+<li>🧠 <strong>Analogia forte:</strong> &quot;É como transporte: cavalo → carro próprio → táxi → Uber. No serverless, você não tem o carro, não estaciona, não abastece. Você pede, usa, e paga só a corrida.&quot;</li>
+<li>⚠️ <strong>Erro comum:</strong> iniciante acha que serverless &quot;substitui&quot; tudo. Diga: &quot;Cada etapa ainda existe e tem seu lugar — serverless é mais uma opção, muito poderosa.&quot;</li>
+</ul>
+<h3 id="rot-slide-05-o-que-e-serverless-e-o-que-nao-e">Slide 05 — O que é Serverless (e o que não é)</h3>
+<ul>
+<li>⏱️ ~2 min</li>
+<li>💬 &quot;Atenção nessa palavra: <em>serverless</em> NÃO quer dizer &#39;sem servidor&#39;. Os servidores existem! Você só não precisa pensar neles — quem cuida é a AWS.&quot;</li>
+<li>🧠 <strong>Analogia da tomada/gerador</strong> (já está no slide): use ela, funciona muito bem com iniciantes.</li>
+<li>❓ &quot;Faz sentido? Manda um &#39;👍&#39; no chat se a ideia da tomada ajudou.&quot;</li>
+</ul>
+<h3 id="rot-slide-06-os-4-pilares">Slide 06 — Os 4 pilares</h3>
+<ul>
+<li>⏱️ ~1,5 min</li>
+<li>💬 &quot;Como saber se um serviço é serverless? Esses 4 pilares. O mais marcante para quem está começando: <strong>escala a zero</strong>. Sem ninguém usando, você não paga nada.&quot;</li>
+<li>🎯 Fixar: &quot;sem provisionar / escala sozinho / paga pelo uso / alta disponibilidade de fábrica&quot;.</li>
+</ul>
+<h3 id="rot-slide-07-monolito-vs-event-driven">Slide 07 — Monolito vs event-driven</h3>
+<ul>
+<li>⏱️ ~1,5 min</li>
+<li>💬 &quot;Serverless muda também <em>como você pensa</em>. Sai do monolito gigante ligado o tempo todo e vai para funções pequenas que reagem a <strong>eventos</strong>.&quot;</li>
+<li>🧠 Frase de efeito: &quot;Pensa em verbos: <em>quando acontece X, faça Y</em>.&quot;</li>
+</ul>
+<hr>
+<h2 id="rot-bloco-02-compute-lambda-slides-811-7-min">⚡ BLOCO 02 — COMPUTE / LAMBDA (slides 8–11 · 7 min)</h2>
+<h3 id="rot-slide-08-lambda-visao-geral">Slide 08 — Lambda visão geral</h3>
+<ul>
+<li>⏱️ ~2 min</li>
+<li>💬 &quot;AWS Lambda é o coração disso tudo. A receita é sempre a mesma: chega um <strong>evento</strong>, sua <strong>função</strong> roda, devolve uma <strong>resposta</strong>. Você só escreve a função.&quot;</li>
+<li>🎯 Reforce a tabela: &quot;Você cuida só do código. A AWS cuida do resto. E o ocioso? Custo ZERO.&quot;</li>
+</ul>
+<h3 id="rot-slide-09-limites-e-cold-start">Slide 09 — Limites e cold start</h3>
+<ul>
+<li>⏱️ ~2 min</li>
+<li>💬 &quot;Quatro números para guardar: 15 minutos no máximo, até 10 GB de RAM, 10 GB de disco temporário, e roda em ARM (Graviton), que é mais barato.&quot;</li>
+<li>💬 <strong>Cold start:</strong> &quot;Na primeira chamada, a AWS precisa &#39;acordar&#39; o ambiente — isso adiciona um tempinho. Depois fica rápido. Existe o SnapStart que resolve bem isso em Java, Python e .NET.&quot;</li>
+<li>⚠️ <strong>Não dramatize o cold start.</strong> Para iniciante: &quot;Na prática, para a maioria dos apps, isso não é problema.&quot;</li>
+</ul>
+<h3 id="rot-slide-10-gatilhos-eventos">Slide 10 — Gatilhos / eventos</h3>
+<ul>
+<li>⏱️ ~1,5 min</li>
+<li>💬 &quot;O que pode chamar uma Lambda? Quase tudo na AWS — mais de 200 fontes. Uma requisição HTTP, um arquivo no S3, uma mensagem na fila, um horário agendado...&quot;</li>
+<li>🧠 &quot;Por isso dizem que a Lambda é a <em>cola</em> da AWS.&quot;</li>
+</ul>
+<h3 id="rot-slide-11-novidades-20252026">Slide 11 — Novidades 2025/2026</h3>
+<ul>
+<li>⏱️ ~1,5 min</li>
+<li>💬 &quot;Rapidinho, para vocês verem que o serverless tá vivíssimo: a AWS lançou no re:Invent 2025 coisas como <strong>Lambda Managed Instances</strong> e <strong>Durable Functions</strong> — funções que duram até 1 ano!&quot;</li>
+<li>⚠️ <strong>Importante dizer:</strong> &quot;Vocês NÃO precisam saber isso agora. É só para mostrar que vale a pena investir nessa área — ela só cresce.&quot;</li>
+</ul>
+<hr>
+<h2 id="rot-bloco-03-a-stack-slides-1217-9-min">🧱 BLOCO 03 — A STACK (slides 12–17 · 9 min)</h2>
+<h3 id="rot-slide-12-api-gateway">Slide 12 — API Gateway</h3>
+<ul>
+<li>⏱️ ~1,5 min</li>
+<li>💬 &quot;A Lambda sozinha não é acessível pela internet. O <strong>API Gateway</strong> é a porta de entrada: transforma sua função em uma API HTTP de verdade, com segurança, CORS, rate limit...&quot;</li>
+<li>🎯 &quot;Para a maioria dos casos, use <strong>HTTP API</strong> — é mais simples e mais barata.&quot;</li>
+</ul>
+<h3 id="rot-slide-13-dynamodb">Slide 13 — DynamoDB</h3>
+<ul>
+<li>⏱️ ~2 min</li>
+<li>💬 &quot;Toda app precisa guardar dados. O banco serverless por excelência é o <strong>DynamoDB</strong>: NoSQL, rápido (milissegundos), e no modo <em>on-demand</em> também escala a zero.&quot;</li>
+<li>💬 &quot;É o banco que vou usar na demo daqui a pouco.&quot;</li>
+<li>⚠️ Iniciante vindo de SQL estranha NoSQL. Diga: &quot;Pensa numa tabela gigante de chave-valor. Modela pelos seus <em>padrões de acesso</em>, não pelas tabelas.&quot;</li>
+</ul>
+<h3 id="rot-slide-14-bancos-serverless-qual-escolher">Slide 14 — Bancos serverless (qual escolher)</h3>
+<ul>
+<li>⏱️ ~1,5 min</li>
+<li>💬 &quot;&#39;Mas e se eu precisar de SQL?&#39; Tem também! Aurora Serverless v2 e Aurora DSQL. A regra: escolha pela natureza do dado, não pela moda.&quot;</li>
+<li>🎯 Não se aprofunde — só mostre que há opções.</li>
+</ul>
+<h3 id="rot-slide-15-mensageria-sqssnseventbridge">Slide 15 — Mensageria (SQS/SNS/EventBridge)</h3>
+<ul>
+<li>⏱️ ~2 min</li>
+<li>💬 &quot;Como as peças conversam sem se prenderem? Com mensageria.&quot;</li>
+<li>🧠 <strong>Use as analogias do slide:</strong> SQS = fila do banco · SNS = alto-falante · EventBridge = classificador de correspondência. Funciona muito bem.</li>
+</ul>
+<h3 id="rot-slide-16-orquestracao-step-functions">Slide 16 — Orquestração (Step Functions)</h3>
+<ul>
+<li>⏱️ ~1,5 min</li>
+<li>💬 &quot;Quando o processo tem várias etapas (pedido → pagamento → envio), você usa <strong>Step Functions</strong>: um fluxo visual, com retry e tratamento de erro de graça.&quot;</li>
+<li>🎯 Regra prática do slide: &quot;1-2 passos = Lambda direto. Muitas etapas = orquestração.&quot;</li>
+</ul>
+<h3 id="rot-slide-17-o-ecossistema-completo">Slide 17 — O ecossistema completo</h3>
+<ul>
+<li>⏱️ ~30s (rápido!)</li>
+<li>💬 &quot;Resumindo a stack: a Lambda quase nunca vem sozinha. Ela orquestra esses serviços gerenciados. Não precisa decorar — é um mapa para vocês voltarem depois.&quot;</li>
+</ul>
+<h3 id="rot-slide-18-panorama-40-servicos-serverless">Slide 18 — Panorama: 40+ serviços serverless</h3>
+<ul>
+<li>⏱️ ~45s</li>
+<li>💬 &quot;E olha o tamanho desse universo: serverless NÃO é só Lambda. São dezenas de serviços — banco, analytics, IA, mensageria — todos escalando e cobrando sob demanda.&quot;</li>
+<li>🎯 <strong>Destaque o Fargate:</strong> &quot;Na computação, os dois pilares são <strong>Lambda</strong> (funções/eventos) e <strong>AWS Fargate</strong> (rodar containers sem gerenciar servidor). Se você já trabalha com Docker, o Fargate é a sua porta de entrada no serverless.&quot;</li>
+<li>🧠 Frase: &quot;A AWS lança serviço serverless o ano inteiro — aprender essa mentalidade vale mais que decorar nomes.&quot;</li>
+<li>⚠️ Passe rápido, é um slide de &#39;wow, quanta coisa&#39;, não para ler item por item.</li>
+</ul>
+<hr>
+<h2 id="rot-bloco-04-arquitetura-slides-1920-4-min">🏗️ BLOCO 04 — ARQUITETURA (slides 19–20 · 4 min)</h2>
+<h3 id="rot-slide-19-arquitetura-de-referencia-a-demo">Slide 19 — Arquitetura de referência (a demo)</h3>
+<ul>
+<li>⏱️ ~2,5 min</li>
+<li>💬 &quot;Agora junta tudo: <strong>navegador → API Gateway → Lambda → DynamoDB</strong>. É o padrão mais comum de API serverless, e é EXATAMENTE o que vou subir ao vivo.&quot;</li>
+<li>🎯 Marque bem: &quot;Sem servidores, escala de 0 a milhões, e cabe no free tier.&quot;</li>
+<li>🧠 Deixe a audiência ansiosa: &quot;Guardem essa imagem na cabeça, porque em 2 minutos vocês vão ver ela funcionando de verdade.&quot;</li>
+</ul>
+<h3 id="rot-slide-20-padroes-event-driven">Slide 20 — Padrões event-driven</h3>
+<ul>
+<li>⏱️ ~1,5 min</li>
+<li>💬 &quot;Esses 4 padrões você vai reencontrar a vida inteira: API REST, fila para picos, fan-out e processamento de arquivo. Nossa demo é o primeiro.&quot;</li>
+</ul>
+<hr>
+<h2 id="rot-bloco-05-trade-offs-amp-custo-slides-2123-5-min">⚖️ BLOCO 05 — TRADE-OFFS &amp; CUSTO (slides 21–23 · 5 min)</h2>
+<h3 id="rot-slide-21-vantagens">Slide 21 — Vantagens</h3>
+<ul>
+<li>⏱️ ~1,5 min</li>
+<li>💬 &quot;Por que chamam de futuro? Velocidade de entrega, custo proporcional, escala sem dor e menos operação. Um time pequeno entrega como um time grande.&quot;</li>
+</ul>
+<h3 id="rot-slide-22-quando-nao-usar">Slide 22 — Quando NÃO usar</h3>
+<ul>
+<li>⏱️ ~2 min</li>
+<li>💬 &quot;Maturidade técnica é saber quando NÃO usar. Cold start, limite de 15 min, vendor lock-in e observabilidade distribuída são os trade-offs reais.&quot;</li>
+<li>🎯 <strong>Mensagem honesta:</strong> &quot;Carga pesada, constante, 24/7 e altíssima pode sair mais barato em container/EC2. Sempre faça as contas.&quot;</li>
+<li>⚠️ Isso te dá credibilidade. Iniciante valoriza quem não vende ilusão.</li>
+</ul>
+<h3 id="rot-slide-23-custo">Slide 23 — Custo</h3>
+<ul>
+<li>⏱️ ~1,5 min</li>
+<li>💬 &quot;A parte que todo mundo gosta: o <strong>free tier</strong>. 1 milhão de chamadas de Lambda por mês, de graça. Dá para fazer seu projeto de portfólio custando R$ 0.&quot;</li>
+<li>⚠️ <strong>Disclaimer obrigatório:</strong> &quot;Preços variam por região e mudam com o tempo — sempre confiram a calculadora oficial da AWS.&quot;</li>
+</ul>
+<hr>
+<h2 id="rot-demo-ao-vivo-slide-24-17-min-o-coracao-da-live">💻 DEMO AO VIVO (slide 24 · 17 min) — O CORAÇÃO DA LIVE</h2>
+<blockquote>
+<p>🔴 <strong>Antes:</strong> abra o terminal, a pasta <code>demo/</code>, o frontend e o console AWS.
+Tenha a <code>ApiUrl</code> já no clipboard como plano B.</p>
+</blockquote>
+<h3 id="rot-roteiro-da-demo-passo-a-passo">Roteiro da demo (passo a passo)</h3>
+<p><strong>1. Mostrar o <code>template.yaml</code> (~3 min)</strong></p>
+<ul>
+<li>💬 &quot;Toda a nossa infraestrutura está nesse UM arquivo. Isso se chama <strong>Infraestrutura como Código</strong>.&quot;</li>
+<li>Aponte: a tabela DynamoDB, as duas funções, a HTTP API, e as <strong>permissões mínimas</strong> (read numa, write na outra).</li>
+<li>🎯 &quot;Repare: a função que lista só tem permissão de leitura. A que cria, só de escrita. Isso é o <strong>princípio do menor privilégio</strong> — segurança desde o início.&quot;</li>
+</ul>
+<p><strong>2. <code>sam build</code> (~1 min)</strong></p>
+<ul>
+<li>💬 &quot;Esse comando empacota meu código.&quot;</li>
+<li>⚠️ Se já tiver buildado antes, é rápido. Fale enquanto roda.</li>
+</ul>
+<p><strong>3. <code>sam deploy</code> (~3 min)</strong></p>
+<ul>
+<li>💬 &quot;Agora eu mando para a AWS. Em ~2 minutos, vou ter uma API pública no ar.&quot;</li>
+<li>💡 Use <code>sam deploy</code> (sem <code>--guided</code>, já configurado) para ser rápido. Narre o que aparece.</li>
+<li>🎯 No final, aponte a saída <strong><code>ApiUrl</code></strong>: &quot;Essa URL é minha API. Não criei NENHUM servidor.&quot;</li>
+</ul>
+<p><strong>4. Testar com <code>curl</code> (~3 min)</strong></p>
+<ul>
+<li>Rode o POST e o GET do README (tenha-os prontos num arquivo de texto):<pre><code class="language-bash">curl -X POST &quot;$API/recados&quot; -H &quot;Content-Type: application/json&quot; \
+  -d &#39;{&quot;autor&quot;:&quot;Galera da Live&quot;,&quot;mensagem&quot;:&quot;Serverless é demais!&quot;}&#39;
+curl &quot;$API/recados&quot;
+</code></pre>
+</li>
+<li>💬 &quot;Olha, gravou e já consigo listar. Isso passou por API Gateway, executou uma Lambda e gravou no DynamoDB.&quot;</li>
+</ul>
+<p><strong>5. Frontend ao vivo (~3 min)</strong></p>
+<ul>
+<li>Abra o <code>index.html</code>, cole a URL, publique um recado.</li>
+<li>🎉 <strong>Pegue recados que mandaram no chat</strong> e publique — engajamento máximo!</li>
+<li>💬 &quot;Esse front é só HTML — poderia estar num S3 com CloudFront. Front + back, tudo serverless.&quot;</li>
+</ul>
+<p><strong>6. Mostrar os bastidores (~2 min)</strong></p>
+<ul>
+<li>DynamoDB → Explore items: &quot;Aqui estão os dados gravados.&quot;</li>
+<li>CloudWatch Logs: &quot;E aqui os logs de cada execução — observabilidade de graça.&quot;</li>
+<li>(Opcional) X-Ray: &quot;Dá para ver o trace da chamada inteira.&quot;</li>
+</ul>
+<p><strong>7. Limpeza (~1 min)</strong></p>
+<ul>
+<li>💬 &quot;E o superpoder final: <code>sam delete</code> apaga TUDO. Sem deixar custo esquecido.&quot;</li>
+<li>⚠️ <strong>Não rode o delete na hora</strong> se quiser deixar o mural no ar durante o Q&amp;A. Avise que vai apagar depois.</li>
+</ul>
+<h3 id="rot-planos-b-da-demo">🆘 Planos B da demo</h3>
+<ul>
+<li><strong>Internet caiu / deploy falhou:</strong> mostre o GIF/vídeo gravado e siga narrando.</li>
+<li><strong>Stack já existe:</strong> use a já implantada antes da live, vá direto ao curl/frontend.</li>
+<li><strong>Erro de permissão IAM:</strong> confirme <code>aws sts get-caller-identity</code>; tenha um perfil de backup.</li>
+<li><strong>&quot;Failed to fetch&quot; no frontend (CORS):</strong> o <code>curl</code> funciona mas o navegador dá erro? É CORS.
+Causa nº 1: você abriu o <code>index.html</code> por <strong>duplo-clique (<code>file://</code>)</strong> — o navegador manda
+<code>Origin: null</code> e o HTTP API com <code>AllowOrigins: &quot;*&quot;</code> não devolve CORS para <code>null</code>.
+<strong>Correção:</strong> sirva o front por HTTP (<code>cd demo/frontend &amp;&amp; python3 -m http.server 8137</code>) e
+abra <code>http://localhost:8137</code>. Como o <code>localStorage</code> é por origem, <strong>cole a URL da API de novo</strong>
+nessa porta. (Se a porta estiver ocupada, troque o número.)</li>
+</ul>
+<blockquote>
+<p>🎓 <strong>Vire isso em ouro didático (opcional, ~2 min):</strong> se acontecer (ou de propósito),
+mostre que o <code>curl</code> POST funciona e o navegador não. Explique o <strong>preflight CORS</strong>:
+&quot;o navegador, por segurança, pergunta antes (<code>OPTIONS</code>) se a API aceita a chamada de
+outra origem. Curl não pergunta, por isso passa.&quot; É um conceito que cai em entrevista
+e que quase todo iniciante tropeça — você ganha autoridade resolvendo ao vivo.</p>
+</blockquote>
+<hr>
+<h2 id="rot-fechamento-slides-2527-7-min">🚀 FECHAMENTO (slides 25–27 · 7 min)</h2>
+<h3 id="rot-slide-25-roadmap-de-estudos">Slide 25 — Roadmap de estudos</h3>
+<ul>
+<li>⏱️ ~2 min</li>
+<li>💬 &quot;Querem continuar? Esse é o caminho: fundamentos → mão na massa (peguem ESSA demo!) → aprofundar. E essas 3 certificações ajudam muito em transição de carreira.&quot;</li>
+<li>🎯 Para iniciante puro: comece pelo <strong>Cloud Practitioner</strong>.</li>
+</ul>
+<h3 id="rot-slide-26-recap">Slide 26 — Recap</h3>
+<ul>
+<li>⏱️ ~2 min</li>
+<li>💬 &quot;Recapitulando em 6 pontos...&quot; — leia rápido, é reforço.</li>
+<li>🧠 Frase de fechamento: &quot;Serverless é menos infraestrutura e mais ideias.&quot;</li>
+</ul>
+<h3 id="rot-slide-27-obrigado-qampa">Slide 27 — Obrigado + Q&amp;A</h3>
+<ul>
+<li>⏱️ ~3 min</li>
+<li>💬 &quot;Obrigado demais! Agora é com vocês — mandem as perguntas no chat.&quot;</li>
+<li>🎯 Lembre onde pegar o material (repositório) e a demo.</li>
+</ul>
+<hr>
+<h2 id="rot-qampa-perguntas-frequentes-prepare-se-para-estas">❓ Q&amp;A — Perguntas frequentes (prepare-se para estas)</h2>
+<p><strong>1. &quot;Serverless é mais barato que servidor sempre?&quot;</strong></p>
+<blockquote>
+<p>Não. Para cargas baixas/variáveis, quase sempre sim. Para carga altíssima e constante 24/7, container/EC2 pode ser mais barato. Faça as contas.</p>
+</blockquote>
+<p><strong>2. &quot;Tenho cold start, e agora?&quot;</strong></p>
+<blockquote>
+<p>Para a maioria dos apps não é problema. Se for crítico: SnapStart (Java/Python/.NET), Provisioned Concurrency, runtime leve e menos dependências.</p>
+</blockquote>
+<p><strong>3. &quot;Preciso saber programar para usar Lambda?&quot;</strong></p>
+<blockquote>
+<p>Sim, mas pouco. Uma Lambda pode ter 10 linhas. Comece com Node.js ou Python.</p>
+</blockquote>
+<p><strong>4. &quot;SQL ou NoSQL no serverless?&quot;</strong></p>
+<blockquote>
+<p>Depende do dado. DynamoDB (NoSQL) brilha em escala e padrões de acesso conhecidos. Precisa de relacional/transações? Aurora Serverless v2 ou Aurora DSQL.</p>
+</blockquote>
+<p><strong>5. &quot;Como debugo serverless? Parece uma caixa-preta.&quot;</strong></p>
+<blockquote>
+<p>CloudWatch Logs (logs), X-Ray (tracing), CloudWatch métricas/alarmes. <code>sam logs --tail</code> e <code>sam local invoke</code> ajudam no desenvolvimento.</p>
+</blockquote>
+<p><strong>6. &quot;Vendor lock-in não é um problema?&quot;</strong></p>
+<blockquote>
+<p>É um trade-off real. Boas práticas (separar regra de negócio do código de infra) reduzem, mas não eliminam. Pesa o custo de portabilidade contra a velocidade de entrega.</p>
+</blockquote>
+<p><strong>7. &quot;Lambda x Fargate x EC2 — quando uso cada um?&quot;</strong></p>
+<blockquote>
+<p>Lambda: eventos, picos, curta duração. Fargate: containers sem gerenciar cluster, processos mais longos. EC2: controle total / cargas constantes e específicas.</p>
+</blockquote>
+<p><strong>8. &quot;Dá para fazer um sistema grande só com serverless?&quot;</strong></p>
+<blockquote>
+<p>Sim. Muitas empresas rodam produtos inteiros assim. Combine API Gateway + Lambda + DynamoDB + EventBridge + Step Functions.</p>
+</blockquote>
+<p><strong>9. &quot;Por onde começo HOJE, de graça?&quot;</strong></p>
+<blockquote>
+<p>Crie a conta AWS (free tier), pegue ESTA demo, faça <code>sam deploy</code>, quebre, conserte. Depois estude para o Cloud Practitioner.</p>
+</blockquote>
+<p><strong>10. &quot;Quanto vou pagar pela demo que subimos?&quot;</strong></p>
+<blockquote>
+<p>Praticamente R$ 0 dentro do free tier. Mas rode <code>sam delete</code> ao terminar para garantir.</p>
+</blockquote>
+<p><strong>11. &quot;Por que dá &#39;Failed to fetch&#39; no navegador se pelo curl funciona?&quot;</strong></p>
+<blockquote>
+<p>É <strong>CORS</strong>. O navegador faz um pedido prévio (<code>OPTIONS</code>, o <em>preflight</em>) perguntando se a API
+aceita a chamada de outra origem; o curl não faz isso. Dois pontos: (1) configure CORS no
+HTTP API com <code>CorsConfiguration</code> (não <code>Api.Cors</code>, que é só REST API); (2) <strong>não abra o front
+por <code>file://</code></strong> — sirva por HTTP (<code>python3 -m http.server</code>), pois <code>file://</code> envia <code>Origin: null</code>
+e o <code>AllowOrigins: &quot;*&quot;</code> não cobre <code>null</code>. Em produção, hospede em S3 + CloudFront e restrinja
+o <code>AllowOrigins</code> ao seu domínio.</p>
+</blockquote>
+<hr>
+<h2 id="rot-dicas-de-transmissao-no-youtube">💡 Dicas de transmissão no YouTube</h2>
+<ul>
+<li><strong>Repita a pergunta do chat em voz alta</strong> antes de responder (quem vê depois não tem o chat).</li>
+<li><strong>Aumente as fontes</strong> do terminal e do navegador — mobile é metade da audiência.</li>
+<li><strong>Narre tudo</strong> durante comandos lentos — silêncio em live é morte.</li>
+<li><strong>Fixe o link do repositório</strong> no chat e na descrição.</li>
+<li><strong>Chame para ação:</strong> &quot;deixa o like, se inscreve e comenta o que achou de serverless&quot;.</li>
+<li>Tenha <strong>água</strong> por perto. 1 hora falando cansa. 🙂</li>
+</ul>
+<p><strong>Boa live! 🚀</strong></p>
+</article>
+    <article class="doc" id="doc-ganhos"><h1>🎯 ROTEIRO DE GANHOS — Apresentação &amp; Demo</h1>
+<blockquote>
+<p>Companion do <code>ROTEIRO.md</code>. Enquanto o <code>ROTEIRO.md</code> diz <strong>o que falar e quando</strong>,
+este aqui diz <strong>qual ganho/benefício martelar em cada momento</strong> — a &quot;venda de valor&quot;
+para um público iniciante e em transição de carreira.</p>
+<p>Regra de ouro: <strong>toda funcionalidade técnica precisa virar um benefício humano.</strong>
+Não diga só &quot;escala automática&quot; — diga &quot;você não perde venda na Black Friday e não paga servidor parado&quot;.</p>
+</blockquote>
+<hr>
+<h2 id="gan-a-grande-narrativa-o-fio-condutor-da-live">🧭 A grande narrativa (o fio condutor da live)</h2>
+<blockquote>
+<p><strong>&quot;Serverless tira de você o trabalho que não gera valor (cuidar de servidor)
+e devolve o seu tempo para o que importa: resolver o problema do usuário.&quot;</strong></p>
+</blockquote>
+<p>Repita essa ideia em 3 momentos: na abertura, no meio (demo) e no fechamento.
+É o que a audiência vai lembrar amanhã.</p>
+<hr>
+<h2 id="gan-os-5-ganhos-ancora-memorize-estes">💎 Os 5 ganhos-âncora (memorize estes)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Ganho</th>
+<th>Frase de impacto</th>
+<th>Para quem em transição…</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>Foco no código</strong></td>
+<td>&quot;Você entrega valor, não administra máquina.&quot;</td>
+<td>Você compete com sênior entregando produto, não configurando servidor.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Custo que começa em ZERO</strong></td>
+<td>&quot;Sem uso, fatura zero. Seu portfólio custa R$ 0.&quot;</td>
+<td>Dá para ter projeto real no ar sem gastar do bolso.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Escala sem esforço</strong></td>
+<td>&quot;Do 1º usuário ao viral, sem reescrever nada.&quot;</td>
+<td>Seu projeto aguenta o dia da entrevista técnica e o dia do lançamento.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Velocidade (time-to-market)</strong></td>
+<td>&quot;Da ideia ao ar em minutos, não semanas.&quot;</td>
+<td>Você constrói portfólio mais rápido = mais oportunidades.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Menos operação = time pequeno entrega como time grande</strong></td>
+<td>&quot;1 pessoa sobe uma API profissional.&quot;</td>
+<td>Você sozinho consegue mostrar um sistema completo.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="gan-ganhos-por-bloco-da-apresentacao">📊 Ganhos por bloco da apresentação</h2>
+<h3 id="gan-abertura-slides-13">Abertura (slides 1–3)</h3>
+<ul>
+<li>🎯 <strong>Ganho a plantar:</strong> &quot;no fim dessa hora você sai sabendo explicar serverless E com uma app real no ar.&quot;</li>
+<li>💬 Venda: &quot;Não é palestra teórica. É mão na massa que vira linha no seu currículo.&quot;</li>
+</ul>
+<h3 id="gan-bloco-01-conceitos-slides-47">Bloco 01 — Conceitos (slides 4–7)</h3>
+<ul>
+<li>🎯 <strong>Ganho:</strong> <em>clareza mental</em>. Tirar o medo do termo.</li>
+<li>💬 &quot;O maior ganho aqui é parar de achar que nuvem é coisa de gênio. É mais simples do que parece.&quot;</li>
+<li>🔑 Ganho do modelo event-driven: &quot;componentes desacoplados = quando um quebra, o resto continua de pé.&quot;</li>
+</ul>
+<h3 id="gan-bloco-02-lambda-slides-811">Bloco 02 — Lambda (slides 8–11)</h3>
+<ul>
+<li>🎯 <strong>Ganho:</strong> entender que você escreve <strong>só a função</strong> — a AWS faz o resto.</li>
+<li>💬 &quot;O ganho da Lambda é brutal: você foca em ~10 linhas de lógica e tem escala, rede, patch e alta disponibilidade de graça.&quot;</li>
+<li>💰 Ganho de custo concreto: &quot;Graviton (ARM) = mesma função ~20% mais barata, trocando uma linha.&quot;</li>
+<li>⚠️ Honestidade que vira ganho de confiança: &quot;cold start existe, mas para 95% dos casos não te atrapalha.&quot;</li>
+</ul>
+<h3 id="gan-bloco-03-a-stack-panorama-slides-1218">Bloco 03 — A stack + Panorama (slides 12–18)</h3>
+<ul>
+<li>🎯 <strong>Ganho:</strong> perceber que existe um serviço gerenciado pronto para quase tudo.</li>
+<li>💬 &quot;O ganho do ecossistema é não reinventar a roda: fila pronta (SQS), banco pronto (DynamoDB), notificação pronta (SNS).&quot;</li>
+<li>🚀 No slide do <strong>Panorama (18)</strong>: &quot;o ganho de carreira é gigante — essa é uma área que só cresce e paga bem.&quot;</li>
+<li>🧩 Fargate: &quot;se você já sabe Docker, o ganho é entrar no serverless SEM jogar fora o que já aprendeu.&quot;</li>
+</ul>
+<h3 id="gan-bloco-04-arquitetura-slides-1920">Bloco 04 — Arquitetura (slides 19–20)</h3>
+<ul>
+<li>🎯 <strong>Ganho:</strong> ver que peças simples montam um sistema profissional.</li>
+<li>💬 &quot;O ganho dos padrões é que você resolve problemas novos com receitas testadas por milhões de empresas.&quot;</li>
+</ul>
+<h3 id="gan-bloco-05-trade-offs-amp-custo-slides-2123">Bloco 05 — Trade-offs &amp; custo (slides 21–23)</h3>
+<ul>
+<li>🎯 <strong>Ganho:</strong> maturidade — saber quando usar e quando NÃO usar.</li>
+<li>💬 &quot;O maior ganho profissional é esse: quem sabe os trade-offs toma decisão melhor que quem só segue hype.&quot;</li>
+<li>💰 Slide de custo: aterrisse o ganho número 2 (custo zero / free tier) com força.</li>
+</ul>
+<hr>
+<h2 id="gan-ganhos-da-demo-o-ponto-alto-onde-o-valor-fica-tangivel">💻 GANHOS DA DEMO (o ponto alto — onde o valor fica TANGÍVEL)</h2>
+<blockquote>
+<p>A demo é onde os ganhos deixam de ser promessa e viram prova ao vivo.
+Em cada passo, <strong>diga em voz alta o ganho que acabou de acontecer.</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Passo da demo</th>
+<th>O que mostrar</th>
+<th>🎯 GANHO para verbalizar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1. <code>template.yaml</code></strong></td>
+<td>A infra inteira em 1 arquivo</td>
+<td>&quot;Ganho: toda a infraestrutura versionada no Git. Reproduzível, revisável, sem clicar em 50 telas.&quot;</td>
+</tr>
+<tr>
+<td><strong>Permissões no template</strong></td>
+<td>Read numa função, Write na outra</td>
+<td>&quot;Ganho de segurança: menor privilégio desde o dia 1, de graça.&quot;</td>
+</tr>
+<tr>
+<td><strong>2. <code>sam build</code></strong></td>
+<td>Empacota o código</td>
+<td>&quot;Ganho: um comando padroniza o build — funciona igual na sua máquina e na do colega.&quot;</td>
+</tr>
+<tr>
+<td><strong>3. <code>sam deploy</code></strong></td>
+<td>API pública no ar em ~1 min</td>
+<td>&quot;Ganho: da ideia ao ar em MINUTOS. Não pedi servidor, não configurei rede, não instalei nada.&quot;</td>
+</tr>
+<tr>
+<td><strong>Saída <code>ApiUrl</code></strong></td>
+<td>A URL real</td>
+<td>&quot;Ganho: já tenho um endpoint HTTPS profissional, com escala e monitoramento embutidos.&quot;</td>
+</tr>
+<tr>
+<td><strong>4. <code>curl</code> POST/GET</strong></td>
+<td>Criar e listar recado</td>
+<td>&quot;Ganho: passou por API Gateway, rodou uma Lambda e gravou no DynamoDB — 3 serviços, zero servidor meu.&quot;</td>
+</tr>
+<tr>
+<td><strong>Validação (400)</strong></td>
+<td>Campo faltando barrado</td>
+<td>&quot;Ganho: validação de entrada protegendo os dados — qualidade desde o começo.&quot;</td>
+</tr>
+<tr>
+<td><strong>5. Frontend ao vivo</strong></td>
+<td>Publicar recado do chat</td>
+<td>&quot;Ganho: front + back, tudo serverless. E olha a latência — milissegundos.&quot;</td>
+</tr>
+<tr>
+<td><strong>6. CloudWatch / X-Ray</strong></td>
+<td>Logs e trace</td>
+<td>&quot;Ganho: observabilidade de fábrica. Eu vejo cada execução sem instalar ferramenta nenhuma.&quot;</td>
+</tr>
+<tr>
+<td><strong>7. <code>sam delete</code></strong></td>
+<td>Apaga tudo</td>
+<td>&quot;Ganho final: subo e destruo ambiente com um comando. Zero custo esquecido — o pesadelo de todo iniciante.&quot;</td>
+</tr>
+</tbody></table>
+<h3 id="gan-numeros-reais-desta-demo-use-como-prova-de-valor">🔢 Números reais desta demo (use como prova de valor)</h3>
+<ul>
+<li><strong>3 serviços</strong> orquestrados (API Gateway + Lambda + DynamoDB), <strong>0 servidores</strong> gerenciados por você.</li>
+<li>Deploy completo da stack em <strong>~1 a 2 minutos</strong>.</li>
+<li>Resposta da API em <strong>milissegundos</strong> (DynamoDB single-digit ms).</li>
+<li>Custo parado: <strong>praticamente R$ 0</strong> (free tier: 1 mi de req Lambda/mês, 25 GB DynamoDB).</li>
+<li>Linhas de código de infra: <strong>~100 linhas de YAML</strong> para uma API inteira.</li>
+<li>Linhas de lógica por função: <strong>~50 linhas</strong> (e dá para fazer menos).</li>
+</ul>
+<blockquote>
+<p>💡 Durante o ensaio, deixe a API da demo no ar e cole a URL aqui para consulta rápida:
+<code>https://&lt;SEU-API-ID&gt;.execute-api.&lt;REGIAO&gt;.amazonaws.com/prod</code>
+(rotas <code>GET /recados</code> e <code>POST /recados</code>). A URL real aparece na saída <code>ApiUrl</code> do <code>sam deploy</code>.</p>
+</blockquote>
+<hr>
+<h2 id="gan-o-que-a-audiencia-leva-ganhos-de-saida-diga-no-fechamento">🎁 O que a audiência LEVA (ganhos de saída — diga no fechamento)</h2>
+<ol>
+<li><strong>Entendimento real</strong> do que é serverless (e do que não é).</li>
+<li><strong>Um repositório pronto</strong> — slides + demo — para clonar e estudar.</li>
+<li><strong>Uma API funcionando</strong> que eles mesmos conseguem subir hoje, de graça.</li>
+<li><strong>Um roadmap</strong> claro de estudo + as 3 certificações que abrem portas.</li>
+<li><strong>Vocabulário de entrevista</strong>: Lambda, event-driven, free tier, menor privilégio, IaC.</li>
+</ol>
+<blockquote>
+<p>Frase de fechamento (amarra tudo):
+&quot;Vocês saíram daqui com teoria, com prática NO AR e com um caminho.
+O que falta agora é só repetir — e isso ninguém faz por vocês.&quot;</p>
+</blockquote>
+<hr>
+<h2 id="gan-banco-de-frases-de-impacto-use-ao-longo-da-live">🗣️ Banco de frases de impacto (use ao longo da live)</h2>
+<ul>
+<li>&quot;Serverless não é mágica, é <strong>delegar o chato</strong> para a AWS.&quot;</li>
+<li>&quot;Você paga o <strong>garçom por prato servido</strong>, não por ficar parado na cozinha.&quot;</li>
+<li>&quot;O melhor servidor é o que <strong>você não precisa cuidar</strong>.&quot;</li>
+<li>&quot;Escala é problema da AWS. <strong>Ideia</strong> é problema seu.&quot;</li>
+<li>&quot;Currículo bom não é o que você sabe — é o que você <strong>já colocou no ar</strong>.&quot;</li>
+<li>&quot;Em serverless, o ambiente de teste e o de produção custam quase a mesma coisa: <strong>quase nada</strong>.&quot;</li>
+</ul>
+<hr>
+<h2 id="gan-ganhos-x-honestidade-nao-venda-ilusao-isso-tambem-e-um-ganho">⚠️ Ganhos x Honestidade (não venda ilusão — isso TAMBÉM é um ganho)</h2>
+<p>Mostrar os limites aumenta sua autoridade. Diga claramente:</p>
+<ul>
+<li>Cold start existe (mitigável).</li>
+<li>Carga constante e altíssima 24/7 pode ser mais barata em container/EC2.</li>
+<li>Vendor lock-in é um trade-off real.</li>
+</ul>
+<blockquote>
+<p>&quot;Eu te mostro os ganhos E os limites porque o ganho mais valioso que você leva
+daqui é <strong>saber decidir</strong> — não sair daqui fã de uma tecnologia.&quot;</p>
+</blockquote>
+<p><strong>Boa live — e bons ganhos! 🚀</strong></p>
+</article>
+  </main>
+</div>
+<script>
+  const tabs=document.querySelectorAll(".tab");
+  function show(doc){
+    tabs.forEach(t=>t.classList.toggle("active",t.dataset.doc===doc));
+    document.getElementById("doc-roteiro").classList.toggle("active",doc==="roteiro");
+    document.getElementById("doc-ganhos").classList.toggle("active",doc==="ganhos");
+    document.getElementById("toc-roteiro").style.display=doc==="roteiro"?"block":"none";
+    document.getElementById("toc-ganhos").style.display=doc==="ganhos"?"block":"none";
+    window.scrollTo({top:0});
+  }
+  tabs.forEach(t=>t.addEventListener("click",()=>show(t.dataset.doc)));
+  // Ao clicar num link da TOC, garante que o doc certo esteja visível
+  document.querySelectorAll(".toc-link").forEach(a=>{
+    a.addEventListener("click",()=>{
+      const inGanhos=a.getAttribute("href").startsWith("#gan-");
+      show(inGanhos?"ganhos":"roteiro");
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Mural de Recados Serverless — Mentoria DIO "Cloud para Aplicações Serverless".
+  Arquitetura 100% serverless: Amazon API Gateway (HTTP API) -> AWS Lambda -> Amazon DynamoDB.
+
+# ------------------------------------------------------------------
+# Globals: configurações aplicadas a TODAS as funções Lambda.
+# ------------------------------------------------------------------
+Globals:
+  Function:
+    Runtime: nodejs24.x        # Runtime Node.js 24 (AWS SDK v3 já incluso)
+    Architectures:
+      - arm64                  # Graviton (ARM) = mais barato que x86
+    MemorySize: 128            # 128 MB já basta para esta API
+    Timeout: 10                # 10 segundos (o máximo permitido é 900s = 15min)
+    Tracing: Active            # Habilita o AWS X-Ray (observabilidade)
+    Environment:
+      Variables:
+        TABLE_NAME: !Ref RecadosTable
+  HttpApi:
+    # CORS para HTTP API (AWS::Serverless::HttpApi).
+    # IMPORTANTE: para HTTP API o SAM usa 'HttpApi.CorsConfiguration',
+    # e NÃO 'Api.Cors' (que vale só para REST API / AWS::Serverless::Api).
+    # Em produção, troque AllowOrigins "*" pela origem real do seu site.
+    CorsConfiguration:
+      AllowOrigins:
+        - "*"
+      AllowHeaders:
+        - "Content-Type"
+      AllowMethods:
+        - GET
+        - POST
+        - OPTIONS
+
+Resources:
+  # ----------------------------------------------------------------
+  # 1) Tabela DynamoDB — onde os recados ficam guardados.
+  #    PAY_PER_REQUEST = modo sob demanda (paga por uso, escala a zero).
+  # ----------------------------------------------------------------
+  RecadosTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${AWS::StackName}-recados"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+
+  # ----------------------------------------------------------------
+  # 2) HTTP API — a porta de entrada pública da nossa aplicação.
+  # ----------------------------------------------------------------
+  MuralApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: prod
+
+  # ----------------------------------------------------------------
+  # 3) Função: LISTAR recados  (GET /recados)
+  # ----------------------------------------------------------------
+  ListarRecadosFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers/listarRecados.handler
+      Description: Lista todos os recados do mural
+      Policies:
+        # Permissão mínima: só LEITURA na tabela (princípio do menor privilégio)
+        - DynamoDBReadPolicy:
+            TableName: !Ref RecadosTable
+      Events:
+        ListarRecados:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref MuralApi
+            Path: /recados
+            Method: GET
+
+  # ----------------------------------------------------------------
+  # 4) Função: CRIAR recado  (POST /recados)
+  # ----------------------------------------------------------------
+  CriarRecadoFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers/criarRecado.handler
+      Description: Cria um novo recado no mural
+      Policies:
+        # Permissão mínima: só ESCRITA na tabela
+        - DynamoDBWritePolicy:
+            TableName: !Ref RecadosTable
+      Events:
+        CriarRecado:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref MuralApi
+            Path: /recados
+            Method: POST
+
+# ------------------------------------------------------------------
+# Outputs: valores úteis impressos ao final do deploy.
+# ------------------------------------------------------------------
+Outputs:
+  ApiUrl:
+    Description: "URL base da API (use no frontend e nos testes curl)"
+    Value: !Sub "https://${MuralApi}.execute-api.${AWS::Region}.amazonaws.com/prod"
+  TableName:
+    Description: "Nome da tabela DynamoDB criada"
+    Value: !Ref RecadosTable

@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 33 100% 50%;
+    --primary-foreground: 222 47% 8%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 70%;
+
+    --accent: 195 100% 50%;
+    --accent-foreground: 222 47% 8%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 22%;
+    --input: 217 33% 22%;
+    --ring: 33 100% 50%;
+
+    --radius: 0.85rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(255, 153, 0, 0.12), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, rgba(30, 136, 255, 0.12), transparent 60%),
+      radial-gradient(700px 400px at 50% 120%, rgba(0, 194, 168, 0.10), transparent 60%),
+      hsl(var(--background));
+  }
+
+  /* Print: 1 slide por página em A4 paisagem */
+  @media print {
+    body {
+      background: white !important;
+    }
+    .slide-host {
+      page-break-after: always;
+      box-shadow: none !important;
+      border: none !important;
+    }
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    background: linear-gradient(120deg, #ff9900 0%, #ffb84d 30%, #1e88ff 70%, #00c2a8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glass {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+    backdrop-filter: blur(8px);
+  }
+
+  .ring-glow {
+    box-shadow:
+      0 0 0 1px rgba(255, 153, 0, 0.25),
+      0 12px 60px -12px rgba(255, 153, 0, 0.35);
+  }
+}

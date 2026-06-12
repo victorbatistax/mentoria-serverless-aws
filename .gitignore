@@ -1,0 +1,18 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# TypeScript / Vite build artifacts
+*.tsbuildinfo
+/vite.config.js
+/vite.config.d.ts
+
+# AWS SAM
+demo/.aws-sam
+demo/samconfig.toml
+demo/packaged.yaml

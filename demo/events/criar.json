@@ -1,0 +1,13 @@
+{
+  "version": "2.0",
+  "routeKey": "POST /recados",
+  "rawPath": "/recados",
+  "requestContext": {
+    "http": {
+      "method": "POST",
+      "path": "/recados"
+    }
+  },
+  "body": "{\"autor\":\"Instrutor DIO\",\"mensagem\":\"Primeiro recado serverless da live!\"}",
+  "isBase64Encoded": false
+}
